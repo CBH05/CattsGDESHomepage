@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Camera</title>
+        <link rel="stylesheet" href="main.css">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+
+        <style>
+            #draggable-img {
+                position: absolute;
+                cursor: grab;
+                width: 100px;
+            }
+
+            #draggable-img:active {
+                cursor: grabbing;
+            }
+
+            .screen-off {
+                 transform: translate(80px, -920px);
+
+            }
+
+            .rectangle {
+                transform: translate(1150px, 120px);
+            }
+
+            .rectangle-2 {
+                transform: translate(970px, -430px);
+            }
+
+            .rectangle-3 {
+                transform: translate(970px, -380px);
+            }
+
+            .rectangle-4 {
+                transform: translate(970px, -320px);
+            }
+
+            .circle-3 {
+                 transform: translate(1155px, 40px);
+            }
+
+
+
+
+        </style>
+    </head>
+    <body>
+
+         <div class="area"></div>
+
+        <img id="draggable-img" src="Screenshot 2026-11-27 at 16.12.40.png" alt="Movable image" draggable= "false";>
+
+         <script> const img = document.getElementById("draggable-img"); const targetBox = document.querySelector(".area"); let isDragging = false; let offsetX, offsetY; img.addEventListener("mousedown", (e) => { isDragging = true; offsetX = e.clientX - img.offsetLeft; offsetY = e.clientY - img.offsetTop; }); document.addEventListener("mousemove", (e) => { if (!isDragging) return; img.style.left = `${e.clientX - offsetX}px`; img.style.top = `${e.clientY - offsetY}px`; }); document.addEventListener("mouseup", () => { if (!isDragging) return; isDragging = false; const imgRect = img.getBoundingClientRect(); const boxRect = targetBox.getBoundingClientRect(); const imgCenterX = imgRect.left + imgRect.width / 2; const imgCenterY = imgRect.top + imgRect.height / 2; if ( imgCenterX >= boxRect.left && imgCenterX <= boxRect.right && imgCenterY >= boxRect.top && imgCenterY <= boxRect.bottom ) { const snapX = targetBox.offsetLeft + (targetBox.offsetWidth - img.offsetWidth) / 2; const snapY = targetBox.offsetTop + (targetBox.offsetHeight - img.offsetHeight) / 2; img.style.left = `${snapX}px`; img.style.top = `${snapY}px`; setTimeout(() => { window.location.href = "in.html"; }, 300); } }); targetBox.addEventListener("click", () => { img.style.display = "block"; img.style.top = `${targetBox.offsetTop - img.offsetHeight - 10}px`; img.style.left = `${targetBox.offsetLeft}px`; }); </script>
+
+
+
+        <div class="circle"></div>
+
+         <div class="circle-2">
+         </div>
+
+         
+
+          <div class="circle-3">
+         </div>
+
+          </div>
+
+
+
+         <div class="rectangle"></div>
+
+          <div class="rectangle-2"></div>
+
+          <div class="rectangle-3"></div>
+
+          <div class="rectangle-4"></div>
+
+          <div class="screen-off"></div>
+         
+
+    </body>
+</html>

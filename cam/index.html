@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Camera</title>
+        <link rel="stylesheet" href="main.css">
+        <link rel="icon" href="apple-touch-icon.png">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+
+        <style>
+
+            body {
+    background-image: url(Screenshot\ 2026-12-01\ at\ 17.49.46.png);
+
+    overflow-y: hidden;
+}
+
+          #draggable-img {
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    width: 100px;
+    cursor: grab;
+    user-select: none; /* Prevents highlighting while dragging */
+    z-index: 10; /* Keeps the dragged item on top */
+}
+  
+  #draggable-img:active {
+    cursor: grabbing;
+  }
+
+   #drop-target {
+        position: absolute;
+        top: 200px; /* Positioned away from the starting image */
+        left: 400px;
+        width: 700px;
+        z-index: 1; /* Keeps the drop target behind */
+   }
+
+        </style>
+
+    </head>
+    <body>
+
+        <img id="draggable-img" src="Screenshot 2026-11-27 at 16.12.40.png" alt="Draggable" draggable="false">
+
+        <img id="drop-target" src="Screenshot 2026-12-01 at 17.55.33.png" alt="Drop Zone" drag>
+       
+    <script>
+     const img = document.getElementById('draggable-img');
+  const target = document.getElementById('drop-target');
+  let isDragging = false;
+  let offsetX, offsetY;
+
+  // Lower this number to make the drop zone smaller (in pixels)
+  const TRIGGER_RADIUS = 80; 
+
+  img.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    offsetX = e.clientX - img.offsetLeft;
+    offsetY = e.clientY - img.offsetTop;
+    img.setPointerCapture(e.pointerId);
+  });
+
+  img.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    img.style.left = `${e.clientX - offsetX}px`;
+    img.style.top = `${e.clientY - offsetY}px`;
+
+    // Check if the center of the dragged image is within the target's radius
+    if (isWithinRadius(img, target, TRIGGER_RADIUS)) {
+      isDragging = false; // Stop dragging so it only triggers once
+      window.location.href = 'cam.html';
+    }
+  });
+
+  img.addEventListener('pointerup', () => {
+    isDragging = false;
+  });
+
+  // Calculates distance between the centers of both images
+  function isWithinRadius(el1, el2, radius) {
+    const rect1 = el1.getBoundingClientRect();
+    const rect2 = el2.getBoundingClientRect();
+
+    const center1X = rect1.left + rect1.width / 2;
+    const center1Y = rect1.top + rect1.height / 2;
+
+    const center2X = rect2.left + rect2.width / 2;
+    const center2Y = rect2.top + rect2.height / 2;
+
+    const distance = Math.hypot(center1X - center2X, center1Y - center2Y);
+
+    return distance <= radius;
+  }
+
+  
+    </script>
+
+
+    </body>
+</html>

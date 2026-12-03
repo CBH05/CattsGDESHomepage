@@ -1,0 +1,273 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Camera</title>
+        <link rel="stylesheet" href="main.css">
+         <link rel="icon" href="apple-touch-icon.png">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+
+        <style>
+            body {
+                background-color:black;
+            }
+
+
+
+            .screen-off {
+                width: 900px;
+                height: 600px;
+                top: 120px;
+                left: 75px;
+                border-radius: 3%;
+                background: dimgray;
+                position:absolute;
+            }
+
+             .power {
+                width: 50px;
+                height: 50px;
+                top: 90px;
+                left: 1030px;
+                border-radius: 50%;
+                background: green;
+                font-size: 30px;
+                 display: flex;
+                 justify-content: center;
+                 align-items: center;
+                position:absolute;
+               
+            }
+
+            .play {
+                width: 120px;
+                height: 100px;
+                top: 200px;
+                left: 1030px;
+                border-radius: 5%;
+                background: dimgray;
+                position:absolute;
+            }
+
+            .lv {
+                width: 80px;
+                height: 80px;
+                top: 350px;
+                left: 1050px;
+                border-radius: 50%;
+                background: dimgray;
+                color: white;
+                font-size: 40px;
+                 display: flex;
+                 justify-content: center;
+                 align-items: center;
+                position:absolute;
+            }
+
+             .info {
+                width: 80px;
+                height: 80px;
+                top: 490px;
+                left: 1050px;
+                border-radius: 50%;
+                background: dimgray;
+                position:absolute;
+            }
+
+             .menu {
+                width: 80px;
+                height: 80px;
+                top: 620px;
+                left: 1050px;
+                border-radius: 50%;
+                background: dimgray;
+                font-size: 30px;
+                 display: flex;
+                 justify-content: center;
+                 align-items: center;
+                position:absolute;
+            }
+
+             .forward {
+                width: 40px;
+                height: 120px;
+                top: 540px;
+                left: 1370px;
+                border-radius: 5%;
+                background: dimgray;
+                color:white;
+                font-size: 30px;
+                 display: flex;
+                 justify-content: center;
+                 align-items: center;
+                position:absolute;
+                
+            }
+
+            .shape-button {
+                color: green;
+            }
+
+            .btn {
+                color: dimgray;
+            }
+
+            .back {
+                width: 40px;
+                height: 120px;
+                top: 540px;
+                left: 1210px;
+                border-radius: 5%;
+                background: dimgray;
+                font-size: 30px;
+                 display: flex;
+                 justify-content: center;
+                 align-items: center;
+                position:absolute;
+            }
+
+             .top {
+                width: 110px;
+                height: 40px;
+                top: 500px;
+                left: 1255px;
+                border-radius: 5%;
+                background: dimgray;
+                position:absolute;
+            }
+
+            .low {
+                width: 110px;
+                height: 40px;
+                top: 660px;
+                left: 1255px;
+                border-radius: 5%;
+                background: dimgray;
+                position:absolute;
+            }
+
+            .middle {
+                width: 50px;
+                height: 50px;
+                top: 575px;
+                left: 1285px;
+                border-radius: 5%;
+                background: dimgray;
+                color: white;
+                font-size: 20px;
+                 display: flex;
+                 justify-content: center;
+                 align-items: center;
+                position:absolute;
+            }
+
+            .black {
+                width: 850px;
+                height: 550px;
+                top: 135px;
+                left: 100px;
+                border-radius: 3%;
+                background: black;
+                position:absolute;
+            }
+
+            .space {
+                top: 135px;
+                left: 300px;
+                width: 440px;
+                height: 550px; /* Matches the 15px inner border of your 900x600 screen */
+                overflow: hidden;
+                position:absolute;
+            }
+
+            .out {
+                width: 20px;
+                height: 20px;
+                top: 20px;
+                left: 20px;
+                border-radius: 50%;
+                background: dimgray;
+                font-size: 20px;
+                 display: flex;
+                 justify-content: center;
+                 align-items: center;
+                position:absolute;
+            }
+          .info-1{
+                width:150px;
+                height:150px;
+                color:white;
+                font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+                 top: 460px;
+                left: 1070px;
+                position:absolute;
+            }
+
+            .menu-1{
+                width:150px;
+                height:150px;
+                color:white;
+                font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+                 top: 590px;
+                left: 1070px;
+                position:absolute;
+            }
+
+        </style>
+
+
+
+    </head>
+    <body>
+
+        <div class="info-1">INFO</div>
+
+       <div class="menu-1">MENU</div>
+
+
+        <div class="screen-off">
+        </div>
+        
+        <div class="power">
+            <a href="cam.html" class="shape-button">...</a>
+        </div>
+
+        <div class="play">
+        </div>
+
+       <div class="lv">LV</div>
+
+       <div class="info"></div>
+
+       <div class="menu">
+        <a href="on.html" class="btn">...</a>
+       </div>
+
+       <div class="forward">
+        <a href="photo4.html" class="btn">...</a>
+       </div>
+
+       <div class="back">
+        <a href="photo2.html" class="btn">...</a>
+       </div>
+
+       <div class="top"></div>
+
+       <div class="low"></div>
+
+       <div class="middle">OK</div>
+
+        <div class="black">
+        </div>
+
+       <div class="space">
+        <img src="doggy.jpg">
+       </div>
+
+       <div class="out">
+        <a href="index.html" class="shape-button">...</a>
+       </div>
+
+    </body>
+</html>
