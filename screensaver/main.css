@@ -12,14 +12,7 @@ body {
     background:#0000; 
 }
 
-marquee {
-    height: 100vh;
-    background: #000;
-    color: fuchsia;
-    font-size: 40px;
-    font-family: sans-serif;
-    font-weight: bold;
-}
+
 
 img{
     max-width: 100%;

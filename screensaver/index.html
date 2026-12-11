@@ -6,12 +6,59 @@
 
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta charset="UTF-8">
+
+        <style>
+
+            
+             body {
+                margin: 0;
+                height: 100vh;
+                background-color: #111;
+                overflow: hidden;
+            }
+
+            .bouncing-text {
+                position: absolute;
+                width: 310px;  /* Matches "Carmen's Computer" width */
+                height: 40px;  /* Matches text height */
+                white-space: nowrap;
+                font-family: sans-serif;
+                font-weight: 900;
+                font-size: 2rem;
+                color: #00a8ff;
+                user-select: none;
+
+                animation: 
+                    moveX 4.3s linear infinite alternate,
+                    moveY 3.1s linear infinite alternate,
+                    changeColor 12s steps(1) infinite;
+            }
+
+            @keyframes moveX {
+                from { left: 0; }
+                to   { left: calc(100vw - 310px); }
+            }
+
+            @keyframes moveY {
+                from { top: 0; }
+                to   { top: calc(100vh - 40px); }
+            }
+
+            @keyframes changeColor {
+                0%   { color: #00a8ff; }
+                25%  { color: #ff3f34; }
+                50%  { color: #0be881; }
+                75%  { color: #ffdd59; }
+            }
+        </style>
+
+
+
+
     </head>
     <body>
-        <marquee behavior="alternate" scrollamount= "30">
-        <marquee behavior="alternate" scrollamount= "30" direction="down">
-            <header>Catt's Computer</header>
-        </marquee>
-        </marquee>
+
+    <div class="bouncing-text">Carmen's Computer</div>
+    
     </body>
 </html>
